@@ -5,6 +5,59 @@ app_description = "fiabilas picklist update"
 app_email = "nikhil@aitsind.com"
 app_license = "mit"
 
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["module", "=", "Picklist Update"],
+        ]
+    }
+]
+
+override_whitelisted_methods = {
+    "erpnext.stock.doctype.pick_list.pick_list.get_available_item_locations":
+        "picklist_update.overrides.pick_list_filter.get_available_item_locations"
+}
+
+# doc_events = {
+#     "Work Order": {
+#         "validate": "picklist_update.overrides.work_order_validate.validate_work_order_warehouses"
+#     },
+#     "Pick List": {
+#         "before_insert": "picklist_update.overrides.pick_list_validate.force_manual_picking"
+#     }
+# }
+
+# override_whitelisted_methods = {
+#     "erpnext.manufacturing.doctype.work_order.work_order.make_pick_list":
+#         "picklist_update.overrides.work_order_make_pick_list.make_pick_list"
+# }
+
+# doctype_js = {
+#     "Pick List": "public/js/pick_list.js"
+# }
+
+# def boot_session(bootinfo):
+#     import erpnext.stock.doctype.pick_list.pick_list as pl
+#     from picklist_update.overrides.pick_list_locations_override import (
+#         get_available_item_locations
+#     )
+
+#     pl.get_available_item_locations = get_available_item_locations
+
+# def before_request():
+#     """
+#     Ensures monkey patch is applied for every worker
+#     before any Pick List logic runs.
+#     """
+#     import erpnext.stock.doctype.pick_list.pick_list as pl
+#     from picklist_update.monkey_patches import custom_get_available_item_locations
+
+#     if not hasattr(pl, "_original_get_available_item_locations"):
+#         pl._original_get_available_item_locations = pl.get_available_item_locations
+#         pl.get_available_item_locations = custom_get_available_item_locations
+
+
 # Apps
 # ------------------
 
